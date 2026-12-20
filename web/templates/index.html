@@ -1,0 +1,668 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PCB Vision | Monitoring System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-icon">PCB</div>
+
+            <div class="brand-text">
+                <h2>PCB VISION</h2>
+                <span>MONITORING SYSTEM</span>
+            </div>
+        </div>
+
+
+        <div class="sidebar-section">
+            MAIN MENU
+        </div>
+
+
+        <nav class="sidebar-nav">
+
+            <button class="nav-item active" data-tab="overview">
+                <span class="nav-icon">▦</span>
+                <span>Tổng quan</span>
+            </button>
+
+            <button class="nav-item" data-tab="monitoring">
+                <span class="nav-icon">◉</span>
+                <span>Giám sát trực tiếp</span>
+            </button>
+
+            <button class="nav-item" data-tab="history">
+                <span class="nav-icon">▤</span>
+                <span>Lịch sử nhận diện</span>
+            </button>
+
+        </nav>
+
+
+        <div class="sidebar-bottom">
+
+            <div class="system-card">
+                <div class="system-card-title">
+                    SYSTEM STATUS
+                </div>
+
+                <div class="system-status">
+                    <span class="status-dot" id="serverDot"></span>
+                    <span id="serverStatus">Đang kết nối...</span>
+                </div>
+
+                <div class="system-version">
+                    PCB VISION v1.0
+                </div>
+            </div>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN CONTENT -->
+
+    <main class="main-content">
+
+        <!-- TOPBAR -->
+
+        <header class="topbar">
+
+            <div>
+                <div class="topbar-title">
+                    PCB INSPECTION
+                </div>
+
+                <div class="topbar-subtitle">
+                    Hệ thống giám sát và phân loại linh kiện PCB
+                </div>
+            </div>
+
+            <div class="topbar-right">
+
+                <div class="online-indicator">
+                    <span class="online-dot"></span>
+                    SYSTEM ONLINE
+                </div>
+
+                <div class="user-avatar">
+                    AI
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <div class="content-area">
+
+
+            <!-- ===================== -->
+            <!-- OVERVIEW -->
+            <!-- ===================== -->
+
+            <section id="overview" class="tab-content active">
+
+                <div class="page-heading">
+
+                    <div>
+                        <div class="eyebrow">
+                            DASHBOARD / OVERVIEW
+                        </div>
+
+                        <h1>Tổng quan hệ thống</h1>
+
+                        <p>
+                            Theo dõi hoạt động và kết quả kiểm tra PCB.
+                        </p>
+                    </div>
+
+                    <div class="date-display">
+                        <span class="date-dot"></span>
+                        REAL-TIME MONITORING
+                    </div>
+
+                </div>
+
+
+                <!-- STATISTICS -->
+
+                <div class="stats-grid">
+
+                    <div class="stat-card total-card">
+
+                        <div class="stat-top">
+                            <span>TỔNG SỐ PCB</span>
+                            <div class="stat-icon">▦</div>
+                        </div>
+
+                        <div class="stat-number" id="totalPCB">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Tổng sản phẩm đã ghi nhận
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card good-card">
+
+                        <div class="stat-top">
+                            <span>PCB LOẠI 1</span>
+                            <div class="stat-icon">✓</div>
+                        </div>
+
+                        <div class="stat-number" id="type1">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Sản phẩm đạt phân loại
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card error-card">
+
+                        <div class="stat-top">
+                            <span>PCB LOẠI 2</span>
+                            <div class="stat-icon">!</div>
+                        </div>
+
+                        <div class="stat-number" id="type2">
+                            0
+                        </div>
+
+                        <div class="stat-description">
+                            Sản phẩm cần kiểm tra
+                        </div>
+
+                    </div>
+
+
+                    <div class="stat-card speed-card">
+
+                        <div class="stat-top">
+                            <span>TỐC ĐỘ NHẬN DIỆN</span>
+                            <div class="stat-icon">ϟ</div>
+                        </div>
+
+                        <div class="stat-number">
+                            <span id="overviewFPS">0</span>
+                            <small>FPS</small>
+                        </div>
+
+                        <div class="stat-description">
+                            Tốc độ xử lý camera
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- STATUS -->
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Trạng thái thiết bị</h2>
+                        <p>Thông tin kết nối hệ thống</p>
+                    </div>
+                </div>
+
+
+                <div class="device-grid">
+
+                    <div class="device-card">
+
+                        <div class="device-icon server-icon">
+                            S
+                        </div>
+
+                        <div class="device-info">
+                            <span>FLASK WEB SERVER</span>
+                            <strong id="overviewServer">
+                                Đang kiểm tra...
+                            </strong>
+                        </div>
+
+                        <div class="device-light"></div>
+
+                    </div>
+
+
+                    <div class="device-card">
+
+                        <div class="device-icon camera-icon">
+                            C
+                        </div>
+
+                        <div class="device-info">
+                            <span>USB CAMERA</span>
+                            <strong id="overviewCamera">
+                                Đang kiểm tra...
+                            </strong>
+                        </div>
+
+                        <div class="device-light"></div>
+
+                    </div>
+
+
+                    <div class="device-card">
+
+                        <div class="device-icon ai-icon">
+                            AI
+                        </div>
+
+                        <div class="device-info">
+                            <span>YOLO DETECTION</span>
+                            <strong>Model đã tải</strong>
+                        </div>
+
+                        <div class="device-light"></div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CLASS STATISTICS -->
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Thống kê linh kiện</h2>
+                        <p>Tổng số đối tượng đã được ghi nhận trong lịch sử</p>
+                    </div>
+                </div>
+
+
+                <div class="class-grid">
+
+                    <div class="class-card">
+                        <div class="class-indicator class-g"></div>
+                        <div>
+                            <span>CLASS G</span>
+                            <strong id="overviewG">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="class-card">
+                        <div class="class-indicator class-c"></div>
+                        <div>
+                            <span>CLASS C</span>
+                            <strong id="overviewC">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="class-card">
+                        <div class="class-indicator class-d"></div>
+                        <div>
+                            <span>CLASS D</span>
+                            <strong id="overviewD">0</strong>
+                        </div>
+                    </div>
+
+                    <div class="class-card">
+                        <div class="class-indicator class-t"></div>
+                        <div>
+                            <span>CLASS T</span>
+                            <strong id="overviewT">0</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ===================== -->
+            <!-- MONITORING -->
+            <!-- ===================== -->
+
+            <section id="monitoring" class="tab-content">
+
+                <div class="page-heading">
+
+                    <div>
+                        <div class="eyebrow">
+                            MONITORING / LIVE CAMERA
+                        </div>
+
+                        <h1>Giám sát trực tiếp</h1>
+
+                        <p>
+                            Hình ảnh camera và kết quả nhận diện bằng YOLO.
+                        </p>
+                    </div>
+
+                    <div class="live-badge">
+                        <span class="live-dot"></span>
+                        LIVE CAMERA
+                    </div>
+
+                </div>
+
+
+                <div class="monitor-layout">
+
+
+                    <!-- CAMERA -->
+
+                    <div class="camera-panel panel-dark">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>CAMERA FEED</h2>
+                                <span>Real-time PCB inspection</span>
+                            </div>
+
+                            <div class="camera-tag">
+                                <span class="live-dot"></span>
+                                LIVE
+                            </div>
+
+                        </div>
+
+
+                        <div class="camera-frame">
+
+                            <img
+                                id="cameraFeed"
+                                src="/video_feed"
+                                alt="PCB Camera"
+                            >
+
+                        </div>
+
+
+                        <div class="camera-footer">
+
+                            <span id="cameraStatus">
+                                Đang kết nối camera...
+                            </span>
+
+                            <span>
+                                <span class="online-dot"></span>
+                                CAMERA STREAM
+                            </span>
+
+                        </div>
+
+
+                        <div class="camera-legend">
+
+                            <div>
+                                <span class="legend-color class-g"></span>
+                                G
+                            </div>
+
+                            <div>
+                                <span class="legend-color class-c"></span>
+                                C
+                            </div>
+
+                            <div>
+                                <span class="legend-color class-d"></span>
+                                D
+                            </div>
+
+                            <div>
+                                <span class="legend-color class-t"></span>
+                                T
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <!-- DETECTION RESULT -->
+
+                    <div class="result-column">
+
+                        <div class="panel-dark result-panel">
+
+                            <div class="panel-header">
+                                <div>
+                                    <h2>DETECTION RESULT</h2>
+                                    <span>Kết quả phân loại PCB</span>
+                                </div>
+                            </div>
+
+
+                            <div class="result-box" id="resultBox">
+
+                                <div class="result-symbol">
+                                    ◎
+                                </div>
+
+                                <div>
+                                    <span>KẾT QUẢ HIỆN TẠI</span>
+                                    <strong id="currentResult">
+                                        CHƯA PHÁT HIỆN
+                                    </strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="metric-row">
+
+                                <div>
+                                    <span>Độ tin cậy</span>
+                                    <strong id="confidence">0%</strong>
+                                </div>
+
+                                <div>
+                                    <span>Tốc độ xử lý</span>
+                                    <strong id="fps">0 FPS</strong>
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+
+                        <!-- COMPONENT COUNTS -->
+
+                        <div class="panel-dark component-panel">
+
+                            <div class="panel-header">
+                                <div>
+                                    <h2>COMPONENT DETECTION</h2>
+                                    <span>Số lượng linh kiện trong khung hình hiện tại</span>
+                                </div>
+                            </div>
+
+
+                            <div class="component-list">
+
+                                <div class="component-row">
+                                    <div class="component-name">
+                                        <span class="legend-color class-g"></span>
+                                        <strong>G</strong>
+                                    </div>
+                                    <strong id="countG">0</strong>
+                                </div>
+
+                                <div class="component-row">
+                                    <div class="component-name">
+                                        <span class="legend-color class-c"></span>
+                                        <strong>C</strong>
+                                    </div>
+                                    <strong id="countC">0</strong>
+                                </div>
+
+                                <div class="component-row">
+                                    <div class="component-name">
+                                        <span class="legend-color class-d"></span>
+                                        <strong>D</strong>
+                                    </div>
+                                    <strong id="countD">0</strong>
+                                </div>
+
+                                <div class="component-row">
+                                    <div class="component-name">
+                                        <span class="legend-color class-t"></span>
+                                        <strong>T</strong>
+                                    </div>
+                                    <strong id="countT">0</strong>
+                                </div>
+
+                            </div>
+
+
+                            <div class="detected-box">
+
+                                <span>CÁC LỚP ĐƯỢC PHÁT HIỆN</span>
+
+                                <p id="detectedClasses">
+                                    Chưa có dữ liệu
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ===================== -->
+            <!-- HISTORY -->
+            <!-- ===================== -->
+
+            <section id="history" class="tab-content">
+
+                <div class="page-heading">
+
+                    <div>
+                        <div class="eyebrow">
+                            DATABASE / HISTORY
+                        </div>
+
+                        <h1>Lịch sử nhận diện</h1>
+
+                        <p>
+                            Quản lý các PCB lỗi đã được hệ thống ghi nhận.
+                        </p>
+                    </div>
+
+                    <div class="history-total">
+                        TOTAL RECORDS:
+                        <strong id="historyCount">0</strong>
+                    </div>
+
+                </div>
+
+
+                <div class="history-toolbar">
+
+                    <div>
+                        <h2>PCB INSPECTION HISTORY</h2>
+                        <p>Dữ liệu được lưu tự động vào SQLite.</p>
+                    </div>
+
+                    <button
+                        id="deleteHistoryBtn"
+                        class="delete-history-btn">
+
+                        <span>⌫</span>
+                        XÓA LỊCH SỬ
+
+                    </button>
+
+                </div>
+
+
+                <div class="panel-dark history-panel">
+
+                    <div class="table-wrapper">
+
+                        <table>
+
+                            <thead>
+
+                                <tr>
+                                    <th>ID</th>
+                                    <th>THỜI GIAN</th>
+                                    <th>G</th>
+                                    <th>C</th>
+                                    <th>D</th>
+                                    <th>T</th>
+                                    <th>PHÂN LOẠI</th>
+                                    <th>ĐỘ TIN CẬY</th>
+                                    <th>HÌNH ẢNH</th>
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="historyTable">
+
+                                <tr>
+                                    <td colspan="9">
+                                        Chưa có dữ liệu
+                                    </td>
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+
+            <footer class="main-footer">
+
+                <span>PCB VISION MONITORING SYSTEM</span>
+
+                <span>YOLO11 · FLASK · OPENCV · SQLITE</span>
+
+            </footer>
+
+        </div>
+
+    </main>
+
+</div>
+
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+</html>

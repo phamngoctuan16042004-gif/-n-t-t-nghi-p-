@@ -1,0 +1,13 @@
+path: D:/YOLO_PCB/dataset
+
+train: images/train
+val: images/val
+test: images/test
+
+nc: 4
+
+names:
+  0: G
+  1: C
+  2: D
+  3: T
